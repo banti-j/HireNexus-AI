@@ -1,4 +1,4 @@
-# HireForge AI
+# HireNexus AI
 
 > **Enterprise AI-Powered Technical Interview and Assessment Platform**  
 > *Intelligent Interviews. Evidence-Driven Hiring.*  
@@ -52,20 +52,20 @@
 
 ## 1. Project Name and Introduction
 
-- **Project Name:** HireForge AI
+- **Project Name:** HireNexus AI
 - **Full Name:** Enterprise AI-Powered Technical Interview and Assessment Platform
 - **Tagline:** *Intelligent Interviews. Evidence-Driven Hiring.*
 - **Workspace / Repository Name:** `HireNexus AI`
 - **Initial Version:** `v0.1.0`
 - **Category:** Enterprise AI, HRTech, Recruitment Automation, and Technical Assessment Platform
 
-**HireForge AI** is an enterprise-grade technical interviewing platform designed for company recruitment teams. Unlike personal mock-interview chatbots or student practice tools, HireForge AI is built for **real organizational hiring workflows**: HR teams define job openings, upload job descriptions and candidate resumes, configure multi-round interview schedules with strict start windows and deadlines, and issue secure invitation links. An AI technical interviewer conducts structured, human-like verbal interviews, automatically records consented sessions, and produces evidence-backed technical assessments for human reviewers.
+**HireNexus AI** is an enterprise-grade technical interviewing platform designed for company recruitment teams. Unlike personal mock-interview chatbots or student practice tools, HireNexus AI is built for **real organizational hiring workflows**: HR teams define job openings, upload job descriptions and candidate resumes, configure multi-round interview schedules with strict start windows and deadlines, and issue secure invitation links. An AI technical interviewer conducts structured, human-like verbal interviews, automatically records consented sessions, and produces evidence-backed technical assessments for human reviewers.
 
 ---
 
 ## 2. Executive Summary
 
-Technical hiring is bottlenecked by engineering interviewer availability, inconsistent questioning, scheduling delays, and incomplete documentation across interview rounds. **HireForge AI** solves this by automating structured **Round 1 (Technical Screening)** and **Round 2+ (Advanced Technical / Architecture)** interviews using a real-time, voice-capable AI interviewer grounded in company knowledge, job descriptions, candidate resumes, and prior-round transcripts.
+Technical hiring is bottlenecked by engineering interviewer availability, inconsistent questioning, scheduling delays, and incomplete documentation across interview rounds. **HireNexus AI** solves this by automating structured **Round 1 (Technical Screening)** and **Round 2+ (Advanced Technical / Architecture)** interviews using a real-time, voice-capable AI interviewer grounded in company knowledge, job descriptions, candidate resumes, and prior-round transcripts.
 
 Every hiring decision remains strictly **human-in-the-loop**: the platform never auto-hires or auto-rejects candidates, never evaluates facial expressions or emotions, and enforces explicit informed consent before any audio or video recording begins.
 
@@ -73,7 +73,7 @@ Every hiring decision remains strictly **human-in-the-loop**: the platform never
 
 ## 3. What I Am Going to Build
 
-HireForge AI will be built as a multi-tenant, modular monolith (evolving into isolated worker services) consisting of:
+HireNexus AI will be built as a multi-tenant, modular monolith (evolving into isolated worker services) consisting of:
 
 1. **HR & Recruiter Portal:** Job creation, JD & skill configuration, resume upload & parsing, multi-round template setup, start-time/deadline scheduling, secure invite generation, and assessment review.
 2. **Candidate Onboarding & Live Interview Portal:** Token-verified invitation landing, explicit AI/recording consent, hardware/network/WebRTC pre-flight checks, waiting room with countdown, and a real-time audio/video AI interview room.
@@ -120,7 +120,7 @@ Enterprise technical recruitment currently faces critical operational challenges
 
 ## 7. Target Users
 
-| Role | Primary Responsibilities in HireForge AI |
+| Role | Primary Responsibilities in HireNexus AI |
 | :--- | :--- |
 | **HR / Recruiter** | Create job openings, upload JDs and resumes, define skills/experience levels, schedule rounds (start time + deadline), generate/share links, monitor status, review reports, trigger Round 2+. |
 | **Candidate** | Open invite link, verify identity, review AI/recording disclosures, give/decline consent, pass camera/mic/speaker/WebRTC checks, wait for start window, complete AI interview. |
