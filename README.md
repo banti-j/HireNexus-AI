@@ -222,60 +222,67 @@ Enterprise technical recruitment currently faces critical operational challenges
 ## 14. High-Level Architecture Diagram
 
 ```mermaid
-flowchart TD
-    subgraph Users["Users & Browsers"]
-        HR["HR / Technical Reviewer / Admin (Next.js)"]
+flowchart TB
+    subgraph Users["1. Clients"]
+        direction LR
+        HR["HR & Reviewers (Next.js)"]
         Cand["Candidate Browser (Next.js + WebRTC)"]
     end
 
-    subgraph Edge["Edge & Security"]
-        Nginx["Nginx Reverse Proxy (TLS + Rate Limiting)"]
-        OIDC["OIDC Identity Provider"]
+    subgraph Edge["2. Edge & Identity"]
+        direction LR
+        Nginx["Nginx (TLS + Rate Limit)"]
+        OIDC["OIDC Provider"]
     end
 
-    subgraph Core["Application Core (FastAPI Modular Monolith)"]
-        API["REST API & RBAC Gateway"]
-        Orch["Interview Orchestrator & State Machine"]
-        AIGW["Provider-Independent AI Gateway"]
-        RAG["RAG & Document Engine"]
+    subgraph Core["3. Application Core (FastAPI)"]
+        direction LR
+        API["REST API & RBAC"]
+        Orch["Interview State Machine"]
+        AIGW["AI Model Gateway"]
+        RAG["RAG & Doc Engine"]
     end
 
-    subgraph Realtime["Real-Time Media Plane"]
-        LK["LiveKit SFU Server"]
-        Agent["LiveKit AI Agent Worker"]
-        Egress["LiveKit Composite Egress"]
+    subgraph Media["4. Real-Time Media (LiveKit)"]
+        direction LR
+        LK["LiveKit SFU"]
+        Agent["AI Agent Worker"]
+        Egress["Composite Egress (MP4)"]
     end
 
-    subgraph Async["Async Workers (Celery)"]
-        DocW["Resume & Knowledge Ingestion Worker"]
-        EvalW["Assessment & Report Worker"]
-        RecW["Recording Finalization Worker"]
+    subgraph Workers["5. Async Workers (Celery)"]
+        direction LR
+        DocW["Resume / Doc Worker"]
+        EvalW["Evaluation Worker"]
+        RecW["Recording Recovery"]
     end
 
-    subgraph Data["Data & Storage"]
+    subgraph Store["6. Data & Storage"]
+        direction LR
         PG["PostgreSQL + pgvector"]
         Redis["Redis / Valkey"]
-        S3["S3 / MinIO Object Storage"]
+        S3["S3 / MinIO"]
     end
 
-    subgraph ExtAI["External / Local AI Providers"]
-        Gemini["Gemini Live API"]
-        OpenAI["OpenAI Realtime API"]
-        Ollama["Ollama (Local Dev)"]
+    subgraph ExtAI["7. AI Providers"]
+        direction LR
+        Gemini["Gemini Live"]
+        OpenAI["OpenAI Realtime"]
+        Ollama["Ollama (Local)"]
     end
 
     HR --> Nginx
     Cand --> Nginx
-    HR <--> OIDC
+    HR -->|"SSO"| OIDC
     Nginx --> API
-    Cand <-->|"WebRTC Audio/Video"| LK
-    LK <--> Agent
-    LK -->|"MP4 Stream"| Egress
+    Cand -->|"WebRTC"| LK
+    LK -->|"Audio"| Agent
+    LK -->|"Stream"| Egress
     Egress --> S3
 
     API --> Orch
-    Orch --> PG
     API --> Redis
+    Orch --> PG
     Agent --> AIGW
     Agent --> RAG
     RAG --> PG
@@ -287,11 +294,9 @@ flowchart TD
     Redis --> EvalW
     Redis --> RecW
     DocW --> PG
-    DocW --> S3
     EvalW --> AIGW
     EvalW --> PG
     RecW --> S3
-    RecW --> PG
 ```
 
 ---
@@ -299,32 +304,36 @@ flowchart TD
 ## 15. Low-Level Architecture Diagram
 
 ```mermaid
-flowchart TD
+flowchart LR
     subgraph APIMod["FastAPI Modules"]
+        direction TB
         AuthM["Auth & Tenant Middleware"]
-        HRM["Jobs, Candidates & Rounds Service"]
-        InvM["Invite Token & Window Validator"]
-        ConsM["Consent & System Check API"]
-        RevM["Reviewer Override & Audit Service"]
+        HRM["Jobs & Candidates Service"]
+        InvM["Invite & Window Validator"]
+        ConsM["Consent & Check API"]
+        RevM["Reviewer & Audit Service"]
     end
 
     subgraph OrchMod["Interview Orchestration"]
+        direction TB
         SM["Deterministic State Machine"]
         PromptB["Context & Prompt Builder"]
-        Guard["Prompt Injection & Scope Guard"]
+        Guard["Prompt Injection Guard"]
     end
 
     subgraph VoiceMod["Real-Time Voice Pipeline"]
-        VAD["Silero VAD & Turn Detector"]
+        direction TB
         Stream["Audio Frame Router"]
+        VAD["Silero VAD & Turn Detector"]
         IntH["Interruption Handler"]
         Trans["Timestamped Transcript Buffer"]
     end
 
     subgraph DataMod["Persistence & RAG"]
-        Repo["SQLAlchemy Tenant-Scoped Repos"]
+        direction TB
+        Repo["Tenant-Scoped Repositories"]
         Chunker["PyMuPDF / python-docx Chunker"]
-        Embed["Embedding & pgvector Retriever"]
+        Embed["pgvector Retriever"]
     end
 
     AuthM --> HRM
@@ -348,25 +357,36 @@ flowchart TD
 ## 16. HR Workflow Diagram
 
 ```mermaid
-flowchart TD
-    Start(["HR Logs In via OIDC"]) --> CreateJob["Create Job Opening + Upload JD"]
-    CreateJob --> Skills["Define Mandatory/Optional Skills & Experience Level"]
-    Skills --> Rubric["Configure Assessment Rubric & Question Bank"]
-    Rubric --> CandProf["Create Candidate Profile & Upload Resume"]
-    CandProf --> Parse["System Parses Resume (PDF/DOCX -> Skills & Claims)"]
-    Parse --> RoundCfg["Select Round, Duration, Start Time & Deadline"]
-    RoundCfg --> Plan["System Prepares Interview Plan"]
-    Plan --> Link["Generate Secure Invite Link (/i/token)"]
-    Link --> Share["HR Shares Invitation with Candidate"]
-    Share --> WaitCand["Candidate Completes Interview"]
-    WaitCand --> Process["System Generates Recording, Transcript & Assessment"]
-    Process --> Review["HR & Technical Reviewer Inspect Evidence"]
-    Review --> Override{"Adjust / Verify AI Scores?"}
-    Override -- Yes --> SaveNote["Save Reviewer Feedback & Audit Log"]
-    Override -- No --> Decision{"Schedule Next Round?"}
-    SaveNote --> Decision
-    Decision -- Yes --> RoundCfg
-    Decision -- No --> Complete(["Hiring Pipeline Updated"])
+flowchart TB
+    subgraph S1["Phase A: Job & Candidate Setup"]
+        direction LR
+        Start(["HR Logs In"]) --> CreateJob["Create Job + JD"]
+        CreateJob --> Skills["Define Skills & Rubric"]
+        Skills --> CandProf["Add Candidate + Resume"]
+        CandProf --> Parse["Parse Resume (PDF/DOCX)"]
+    end
+
+    subgraph S2["Phase B: Scheduling & Invitation"]
+        direction LR
+        RoundCfg["Set Round, Duration, Start & Deadline"] --> Plan["Build Interview Plan"]
+        Plan --> Link["Generate Secure Link (/i/token)"]
+        Link --> Share["Share Invite with Candidate"]
+    end
+
+    subgraph S3["Phase C: Interview & Human Review"]
+        direction LR
+        WaitCand["Candidate Completes Interview"] --> Process["Auto Recording + Transcript + Score"]
+        Process --> Review["HR & Reviewer Inspect Evidence"]
+        Review --> Override{"Verify / Override?"}
+        Override -->|"Yes"| SaveNote["Save Feedback + Audit Log"]
+        Override -->|"No"| Decision{"Schedule Next Round?"}
+        SaveNote --> Decision
+    end
+
+    Parse --> RoundCfg
+    Share --> WaitCand
+    Decision -->|"Yes"| RoundCfg
+    Decision -->|"No"| Complete(["Hiring Pipeline Updated"])
 ```
 
 ---
@@ -374,21 +394,33 @@ flowchart TD
 ## 17. Candidate Workflow Diagram
 
 ```mermaid
-flowchart LR
-    Open(["Open /i/token"]) --> Valid{"Valid Token & Window?"}
-    Valid -- "Invalid / Expired" --> Err["Show Status / Contact HR"]
-    Valid -- "Valid" --> Identity["Step 1: Verify Identity & View Role Info"]
-    Identity --> Consent["Step 2: Read AI & Recording Disclosure"]
-    Consent --> Agreed{"Consent Given?"}
-    Agreed -- No --> Alt["Show HR Alternative Contact Route"]
-    Agreed -- Yes --> SysCheck["Step 3: Camera, Mic, Speaker, Browser & WebRTC Check"]
-    SysCheck --> Pass{"All Checks Passed?"}
-    Pass -- No --> Retry["Show Per-Check Failure & Retry / Alternative"]
-    Retry --> SysCheck
-    Pass -- Yes --> WaitRoom["Step 4: Waiting Room & Countdown"]
-    WaitRoom --> Window{"Inside Start Window?"}
-    Window -- Yes --> Live["Step 5: Live AI Interview + Auto Recording"]
-    Live --> Done["Step 6: Stop Recording, Save Transcript & Confirm"]
+flowchart TB
+    subgraph P1["1. Invitation & Consent"]
+        direction LR
+        Open(["Open /i/token"]) --> Valid{"Valid Token & Window?"}
+        Valid -->|"No"| Err["Show Status / Contact HR"]
+        Valid -->|"Yes"| Identity["Verify Identity & Role Info"]
+        Identity --> Consent["Read AI & Recording Disclosure"]
+        Consent --> Agreed{"Consent Given?"}
+        Agreed -->|"No"| Alt["Show HR Contact Route"]
+    end
+
+    subgraph P2["2. Pre-Flight System Check"]
+        direction LR
+        SysCheck["Check Cam, Mic, Speaker, Browser & WebRTC"] --> Pass{"All Checks Pass?"}
+        Pass -->|"No"| Retry["Show Failure & Retry"]
+        Retry --> SysCheck
+    end
+
+    subgraph P3["3. Waiting Room & Live Interview"]
+        direction LR
+        WaitRoom["Waiting Room & Countdown"] --> Window{"Inside Start Window?"}
+        Window -->|"Yes"| Live["Live AI Interview + Auto Recording"]
+        Live --> Done(["Save Transcript & Confirm"])
+    end
+
+    Agreed -->|"Yes"| SysCheck
+    Pass -->|"Yes"| WaitRoom
 ```
 
 ---
