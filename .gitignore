@@ -1,0 +1,34 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python / FastAPI / Agent Worker
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node.js / Next.js Frontend
+node_modules/
+.next/
+out/
+npm-debug.log*
+playwright-report/
+test-results/
+
+# Local Docker / Storage / Logs
+*.log
+minio-data/
+pgdata/
+
+# OS & IDE Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
