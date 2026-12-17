@@ -2,10 +2,10 @@
 
 > **Enterprise AI-Powered Technical Interview and Assessment Platform**  
 > *Intelligent Interviews. Evidence-Driven Hiring.*  
-> **Version:** `v0.1.0` (Phase 0 — Architecture & Design Specification) | **Repository:** `HireNexus AI`
+> **Version:** `v0.1.0` (Phase 1 In Progress — Foundation & Database Setup) | **Repository:** `HireNexus AI`
 
 > [!NOTE]
-> **Project Status:** This document represents the **Phase 0 Architecture & Engineering Blueprint**. Application code, infrastructure, and services described below are **planned specifications** and have not yet been implemented.
+> **Project Status:** **Phase 0** (Architecture & Blueprint) is complete, and **Phase 1** is actively in progress (`.gitignore`, `.env.example`, `docker-compose.yml`, `backend/requirements.txt`, `backend/app/core/config.py`, and `backend/app/db/session.py` are implemented). All remaining modules, services, and phases described below are planned specifications.
 
 ---
 
@@ -994,8 +994,12 @@ The **Minimum Viable Product (MVP)** is achieved upon completing **Phases 1–12
 ## 36. Initial Implementation Checklist
 
 - [x] **Phase 0:** Requirements analysis, architecture, database ERD, and `README.md` completed.
-- [ ] **Review Gate:** User reviews and approves architecture & unresolved decisions.
-- [ ] **Phase 1:** Initialize Git repository, `docker-compose.yml`, FastAPI, Next.js, PostgreSQL + pgvector, and Alembic.
+- [x] **Review Gate:** Architecture approved to begin Phase 1 incremental development.
+- [ ] **Phase 1 (In Progress):**
+  - [x] Initialize Git repository & `.gitignore`
+  - [x] Create `.env.example` & `docker-compose.yml` (PostgreSQL + `pgvector`, Redis, MinIO)
+  - [x] Create `backend/requirements.txt`, `backend/app/core/config.py`, and `backend/app/db/session.py`
+  - [ ] Create FastAPI entrypoint (`backend/app/main.py`) with `/health` DB check, Alembic setup, and Next.js frontend bootstrap
 - [ ] **Phase 2:** Implement OIDC authentication, RBAC, and tenant isolation.
 - [ ] **Phase 3–6:** Build HR Portal, Resume Parser, Scheduling, and Candidate Onboarding (`Consent → System Check → Waiting Room`).
 - [ ] **Phase 7–12:** Build AI Interview State Machine, LiveKit Voice + Egress Recording, and Evidence-Based Reporting.
